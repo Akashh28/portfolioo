@@ -416,7 +416,7 @@ var hdr=document.querySelector('header'),hi=document.querySelector('.hero-in'),l
 function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
  if(hi&&y<innerHeight*1.2){hi.style.transform='translate3d(0,'+(y*.22)+'px,0)';hi.style.opacity=Math.max(0,1-y/(innerHeight*.85))}
- if(!document.body.classList.contains('menu-open')){hdr.classList.toggle('hide',y>last&&y>160)}
+if(!document.body.classList.contains('menu-open')){hdr.classList.toggle('hide',y>160)}
  last=y;tick=false}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 })();</script>
