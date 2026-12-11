@@ -163,6 +163,7 @@ nav a{padding:.3rem .5rem;background:linear-gradient(var(--c),var(--c)) 0 0/0% 1
 nav a.hit{background-size:100% 100%;color:var(--t)}
 nav a.on{color:var(--ink)}nav a.on::after{background:var(--c);transform:scaleX(1);height:2px}
 #mnav a{transition:opacity .4s,transform .5s,color .3s}#mnav a.hit,#mnav a.on{color:var(--c)}
+  <link rel="stylesheet" href="animations.css">
 </style>
 </head>
 <body>
@@ -434,5 +435,7 @@ if('IntersectionObserver' in window){
  ['about','skills','projects','github','journey','education','contact'].forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
 }
 })();</script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="animations.js" defer></script>
 </body>
 </html>
