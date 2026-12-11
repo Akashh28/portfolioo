@@ -38,7 +38,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 nav{display:flex;gap:1.4rem;font-weight:500;font-size:.95rem}
 nav a{text-decoration:none;color:var(--muted);transition:color .2s}
 nav a:hover{color:var(--ink)}
-#{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:.35rem .9rem;font:inherit;font-size:.85rem;cursor:pointer}
+#theme{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;padding:0;cursor:pointer;backdrop-filter:blur(10px);transition:transform .3s,background .3s,border-color .3s}
+#theme:hover{transform:rotate(18deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#theme svg{width:19px;height:19px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:820px){nav{display:none}}
 
 /* hero */
@@ -135,7 +137,7 @@ h2{font-size:clamp(2.6rem,7vw,5.2rem);letter-spacing:-.02em}
 #mnav,#menu{display:none}
 #menu{border:1px solid var(--line);background:var(--ink);color:var(--bg);border-radius:99px;padding:.35rem .9rem;font:inherit;font-size:.85rem;cursor:pointer}
 @media(max-width:820px){
-#menu{display:inline-block}#{margin-left:auto}
+#menu{display:inline-block}
 #mnav{display:flex;flex-direction:column;justify-content:center;position:fixed;inset:0;z-index:15;background:var(--bg);padding:5rem 8vw 3rem;transform:translateY(-100%);visibility:hidden;transition:transform .6s cubic-bezier(.77,0,.18,1),visibility 0s .6s}
 body.menu-open #mnav{transform:none;visibility:visible;transition-delay:0s}
 #mnav a{font:400 clamp(2.6rem,12vw,4.5rem)/1.15 var(--display);letter-spacing:-.02em;text-decoration:none;padding:.15rem 0;opacity:0;transform:translateY(24px);transition:opacity .4s,transform .5s}
@@ -151,7 +153,7 @@ body.menu-open{overflow:hidden}
 .chips li{transition:background .3s,color .3s,transform .3s,border-color .3s}.chips li:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
 .btn{transition:background .4s cubic-bezier(.2,.8,.2,1),color .4s,transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s}
 nav a{position:relative}nav a::after{content:'';position:absolute;left:.1rem;right:.1rem;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}nav a:hover::after{transform:scaleX(1);transform-origin:left}
-header{transition:transform .55s cubic-bezier(.2,.8,.2,1)}header.hide{transform:translateY(-110%)}
+header{transform:translateY(0)!important;transition:background .3s,backdrop-filter .3s}
 #bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:55;pointer-events:none}
 .hero-in{will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.reveal{filter:none}#bar{display:none}}
@@ -181,7 +183,9 @@ nav a.on{color:var(--ink)}nav a.on::after{background:var(--c);transform:scaleX(1
   <nav>
     <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#journey">Journey</a><a href="#education">Education</a><a href="#contact">Contact</a>
   </nav>
-  <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+  <button id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+  </button>
   <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">Menu</button>
 
 </header>
@@ -317,8 +321,13 @@ November 14, 2026
     els.forEach(function(el){io.observe(el)});
   }else els.forEach(function(el){el.classList.add('in')});
   // theme toggle
- var root=document.documentElement,dark=false;
-  document.getElementById('theme').addEventListener('click',function(){dark=!dark;root.setAttribute('data-theme',dark?'dark':'light')});
+ var root=document.documentElement,dark=root.getAttribute('data-theme')==='dark';
+  var themeButton=document.getElementById('theme');
+  var sunIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>';
+  var moonIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>';
+  function paintTheme(){themeButton.innerHTML=dark?sunIcon:moonIcon;themeButton.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');themeButton.title=dark?'Switch to light theme':'Switch to dark theme'}
+  paintTheme();
+  themeButton.addEventListener('click',function(){dark=!dark;root.setAttribute('data-theme',dark?'dark':'light');paintTheme()});
   // Contact form via EmailJS
   document.getElementById('f').addEventListener('submit', async function(ev) {
     ev.preventDefault();
@@ -417,7 +426,7 @@ var hdr=document.querySelector('header'),hi=document.querySelector('.hero-in'),l
 function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
  if(hi&&y<innerHeight*1.2){hi.style.transform='translate3d(0,'+(y*.22)+'px,0)';hi.style.opacity=Math.max(0,1-y/(innerHeight*.85))}
-if(!document.body.classList.contains('menu-open')){hdr.classList.toggle('hide',y>160)}
+hdr.classList.remove('hide');
  last=y;tick=false}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 })();</script>
